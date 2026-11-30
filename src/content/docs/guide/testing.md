@@ -26,6 +26,9 @@ do main() {
 gray test                Run every #test function under the current directory
 gray test file.gray      Run the tests in one file
 gray test ./src/...      Run the tests in every file under a directory
+gray test --filter add   Run only the tests whose name contains "add"
 ```
 
-A failed `assert` or any runtime panic is recorded as a failure and the runner moves on to the next test. `gray test` exits non-zero if any test fails.
+A failed `assert`, any runtime panic, or a call to `exit` inside a test is recorded as a failure and the runner moves on to the next test. A failed `assert` or panic on a spawned thread fails the running test while the test function keeps running, but `exit` from a spawned thread ends the test binary. `gray test` exits non-zero if any test fails.
+
+`--filter` matches function names and is case-sensitive. If no test matches in any file, `gray test` exits non-zero. `-define:NAME=VALUE` overrides a `#define` constant in the tests.

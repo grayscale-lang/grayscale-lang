@@ -77,7 +77,7 @@ do main() {
 
 ## Panics, exit and shell commands
 
-`panic` stops the program with a message. `exit` ends it with a status code. `system` runs a shell command and returns its exit code.
+`panic` stops the program with a message. `exit` ends it with a status code. Inside a `#test` function, either one fails the test instead, and a panic in a `server` handler ends only that request. `system` runs a shell command and returns its exit code.
 
 ```gray
 do main() {

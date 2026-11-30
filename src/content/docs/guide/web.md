@@ -22,6 +22,8 @@ do main() {
 }
 ```
 
+A response that is cut short returns an `Error` with code `ParseFailure`, and one over 1 MB returns `OutOfRange`.
+
 ## Serving requests
 
 A handler takes an `HttpRequest` and returns an `HttpResponse`. Path segments starting with `:` become entries in `req.params`.
@@ -46,4 +48,8 @@ do main() {
 }
 ```
 
-`server.cors(router, "*")` enables cross-origin requests. `server.html` and `server.redirect` build the other common responses.
+A request runs the first route that matches its method and path. `HEAD` falls back to the `GET` route and sends no body. Any other method on a known path gets `405 Method Not Allowed`, and an unknown path gets `404 Not Found`.
+
+A panic in a handler or middleware, including a failed `assert`, ends only that request: the client receives `500 Internal Server Error` and the server keeps serving.
+
+`server.cors(router, "*")` enables cross-origin requests, and answers `OPTIONS` on a known path with `204 No Content`. `server.html` and `server.redirect` build the other common responses.

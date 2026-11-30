@@ -43,10 +43,6 @@
    ""
   ],
   [
-   "> 💡 **Tip:** Never rely on map iteration order. It is different every run by design.",
-   ""
-  ],
-  [
    "> 💡 **Tip:** You can iterate over an inline array literal directly — no variable needed:\n> ```gray\n> do main() {\n>     for_each item in {\"a\", \"b\", \"c\"} {\n>         println(item)\n>     }\n> }\n> ```\n> This works with any element type and supports the index form (`for_each i, item in {...}`) as well.",
    "A for-each loop can iterate over an inline array literal directly, with no variable needed:\n\n```gray\ndo main() {\n    for_each item in {\"a\", \"b\", \"c\"} {\n        println(item)\n    }\n}\n```\nThis works with any element type and supports the index form (`for_each i, item in {...}`) as well."
   ],
@@ -137,8 +133,8 @@
  ],
  "stdlib/builtins.md": [
   [
-   "> 💡 **Tip:** The embedded file is read once during compilation. Changes to the file after compilation have no effect on the binary. The compiler resolves the path relative to the `.gray` source file, not the current working directory when running `grayc`.",
-   "The embedded file is read once during compilation. Changes to the file after compilation have no effect on the binary. The compiler resolves the path relative to the `.gray` source file, not the current working directory when running `grayc`."
+   "> 💡 **Tip:** The embedded file is read once during compilation. Changes to the file after compilation have no effect on the binary. The compiler resolves the path relative to the `.gray/.grayscale` source file, not the current working directory when running `grayc`.",
+   "The embedded file is read once during compilation. Changes to the file after compilation have no effect on the binary. The compiler resolves the path relative to the `.gray/.grayscale` source file, not the current working directory when running `grayc`."
   ]
  ],
  "stdlib/fmt.md": [

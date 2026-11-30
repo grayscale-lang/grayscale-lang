@@ -4,7 +4,7 @@ sidebar:
   order: 12
 ---
 
-A file's module name is its filename without `.gray`. There are no module declarations. Standard library modules are imported with `@`, local files with a relative path.
+Source files end in `.gray` or `.grayscale`, and one project can mix them. A file's module name is its filename without the extension. There are no module declarations. Standard library modules are imported with `@`, local files with a relative path.
 
 ## Importing a local file
 
@@ -26,7 +26,7 @@ Relative paths resolve from the directory of the importing file, not from the en
 
 ## Importing a directory
 
-Importing a directory merges every `.gray` file directly inside it into one module named after the directory. Subdirectories are separate modules. Two files in the directory that declare the same name are a collision error, and importing a file that a directory import already includes warns `W2015`.
+Importing a directory merges every `.gray` and `.grayscale` file directly inside it into one module named after the directory. Subdirectories are separate modules. Two files in the directory that declare the same name are a collision error, and importing a file that a directory import already includes warns `W2015`.
 
 ```gray title="main.gray"
 import "./models"

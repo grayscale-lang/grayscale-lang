@@ -25,7 +25,9 @@ gray main.gray                 # compile and run
 gray main.gray -- --port 8080  # arguments after -- go to your program
 gray build main.gray -o myapp  # native binary
 gray build main.gray --emit-c  # write main.c and stop
+gray build main.gray -g        # build for a debugger, without optimization
 gray check main.gray           # type check only
+gray check main.gray --json    # diagnostics as JSON
 gray check ./...               # type check every directory under here
 gray watch main.gray           # re-run whenever a file changes
 ```
@@ -42,7 +44,7 @@ These flags work on `gray <file>`, `build`, `check` and `watch`:
 | `-define:NAME=VALUE` | Override a `#define` constant at build time |
 | `--cc <compiler>` | C compiler to use, a name on `PATH` or a path. Overrides `GRAY_CC` and `CC` |
 
-`gray build --time` prints how long compilation took.
+`-define:` also works on `gray test`. `gray build --time` prints how long compilation took.
 
 ## Choosing the C compiler
 
@@ -79,9 +81,10 @@ gray test                # every #test under the current directory
 gray test math.gray      # one file
 gray test ./src          # the files directly inside a directory
 gray test ./src/...      # a directory, recursively
+gray test --filter add   # only the tests whose name contains "add"
 ```
 
-A failed `assert` or any panic inside a test is reported as a failure and the runner continues with the remaining tests. `gray test` exits non-zero if any test fails or any file fails to compile.
+A failed `assert`, any panic, or a call to `exit` inside a test is reported as a failure and the runner continues with the remaining tests. `gray test` exits non-zero if any test fails or any file fails to compile.
 
 ## Formatting
 
@@ -91,13 +94,14 @@ A failed `assert` or any panic inside a test is reported as a failure and the ru
 gray fmt main.gray
 gray fmt ./...
 gray fmt --check ./...
+gray fmt --stdin < main.gray   # print the formatted source
 ```
 
 A path is a file, a directory (not recursive), or `dir/...` and `./...` (recursive). `gray doc` and `gray test` take the same patterns.
 
 ## Documentation
 
-`gray doc` reads `#doc` attributes and writes a markdown file, `DOCS.md` unless you pass `-o`.
+`gray doc` reads `#doc` attributes and writes a markdown file, `DOCS.md` unless you pass `-o`. It does not overwrite a file that `gray doc` did not generate.
 
 ```bash
 gray doc main.gray
@@ -113,6 +117,7 @@ gray man println         # one function
 gray man strings.contains
 gray man keywords
 gray man flags           # the #flags attribute
+gray man E3001           # an error, warning or panic code
 ```
 
 ## Cross-compiling

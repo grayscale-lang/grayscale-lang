@@ -65,6 +65,8 @@ do main() {
 }
 ```
 
+`net.close` closes every copy of the handle. A later `net.send` on one of them returns an `Error` with code `Closed`.
+
 ## Looking up a host
 
 ```gray
