@@ -1,5 +1,291 @@
 # Changelog
 
+## experimental-20261130-build9 (2026-11-30)
+
+### Features
+
+* feat(cli): run selected tests with gray test --filter (#3548)
+* feat(cli): output diagnostics as JSON from check (#3536)
+* feat(cli): support -g in gray build and remove the -O flags (#3557)
+* feat(cli): show error, warning and panic codes with gray man (#3546)
+* feat(cli): format source from stdin with gray fmt (#3539)
+
+### Bug Fixes
+
+* fix(typechecker): size fixed arrays from the nearest const binding (#3599)
+* fix(codegen): copy nested enum-keyed maps at their stored slot size (#3596)
+* fix(stdlib): skip interim 1xx responses in the http client (#3600)
+* fix(codegen): copy server.HttpResponse returns out of the function arena (#3595)
+* fix(stdlib): return no body for HEAD, 204 and 304 responses (#3594)
+* fix(codegen): declare arithmetic temporaries with their C type (#3564)
+* fix(driver): stop Clang fusing floating-point multiply-add (#3563)
+* fix(typechecker): recognize declared types by name, not by capitalization (#3562)
+* fix(codegen): generate wide integer operands once (#3565)
+* fix(runtime): panic when recursion runs out of stack (#3561)
+* fix(driver): read the all of -q all as the flag's value (#3559)
+* fix(driver): raise Clang's bracket depth limit for generated C (#3560)
+* fix(cli): drop the channel label for experimental builds in gray report (#3556)
+* fix(driver): accept --verbose as well as -v (#3558)
+* fix(cli): exit non-zero on an unknown help, completion or cross subcommand (#3555)
+* fix(cli): keep gray doc from overwriting a file it did not generate (#3554)
+* fix(benchmarks): decode json_roundtrip into a #json struct array (#3553)
+* fix(runtime): fail the running test when a spawned thread panics (#3552)
+* fix(runtime): report exit() inside a #test function as a test failure (#3551)
+* fix(cli): apply -define: in gray test and reject it on commands that compile nothing (#3549)
+* fix(typechecker): report E3061 for a by-value cycle of any length (#3547)
+* fix(stdlib): sort io.list_dir entries like io.walk (#3535)
+* fix(stdlib): parse subnormal and underflowing values in strconv.to_f64 (#3534)
+* fix(typechecker): reject a map target for json.parse (#3533)
+* fix(typechecker): reject calls nested inside builtins in constant initializers (#3531)
+* fix(stdlib): panic on an invalid name in os.set_env and os.unset_env (#3530)
+* fix(driver): report the source path as os.args()[0] under run mode (#3529)
+
+### Security
+
+* security(typechecker): enforce the 64-level type nesting limit (#3598)
+* security(driver): refuse a symlinked default --emit-c output (#3597)
+* security(codegen): keep values stored in globals alive after the function returns (#3582)
+* security(runtime): move the response header panic test to the handler panic test (#3585)
+* security(stdlib): reject an out-of-range port instead of using a different one (#3586)
+* security(stdlib): stop a closed socket from reaching another connection (#3587)
+* security(runtime): end only the request when a server handler panics (#3585)
+* security(stdlib): keep the server running when a client disconnects during a response (#3584)
+* security(typechecker): track arena pointers stored in arrays by arrays inserts (#3581)
+* security(stdlib): require one sqlite parameter per placeholder (#3580)
+* security(stdlib): reject a second statement in sqlite query
+* security(stdlib): reject a second statement in sqlite exec_params and query_params (#3579)
+* security(stdlib): return an error for a truncated http response (#3578)
+* security(stdlib): run no handler for a request with incomplete or oversized headers (#3577)
+* security(typechecker): check addresses passed through a struct func field call (#3576)
+* security(typechecker): treat a local aliasing a global as the global in the escape check (#3575)
+* security(codegen): escape the source filename in selfhost C output (#3574)
+* security(typechecker): track pointers into caller memory through copies and helpers in selfhost (#3573)
+* security(driver): require a private temp directory in selfhost (#3572)
+* security(driver): refuse a symlinked default output file in --emit-c (#3571)
+* security(cli): do not enter symlinked directories in gray check and gray watch (#3570)
+* security(cli): refuse a symlinked output path in gray doc (#3569)
+* security(cli): skip symlinked sources when expanding a directory argument (#3567)
+* security(cli): refuse glob URLs in gray update and limit downloads to HTTPS (#3566)
+* security(typechecker): follow caller pointers held in containers, bindings and loops (#3550)
+* security(typechecker): check stores through a local copy of a pointer parameter (#3550)
+* security(grayc): hold names of any legal length without truncating (#3545)
+* security(typechecker): reject a helper storing addr(local) into caller memory (#3544)
+* security(stdlib): panic on failed allocations in path, server, net and sqlite
+* security(stdlib): panic when sync.mutex() cannot allocate (#3541)
+* security(grayc): bound type nesting and stop cycle guards writing out of bounds (#3540)
+
+### Performance
+
+* perf(cli): delete old extracted runtimes from ~/.gray/runtime (#3543)
+
+### Other
+
+* bug(stdlib): drop path parameters from non-matching server routes (#3592)
+* bug(stdlib): accept hostnames in net.listen and server.listen (#3591)
+* bug(stdlib): answer HEAD, CORS preflight and wrong methods correctly in the server (#3590)
+* bug(stdlib): decode paths and query strings in the server (#3589)
+* bug(stdlib): panic when server.listen cannot listen (#3588)
+
+## experimental-20261122-build8 (2026-11-22)
+
+### Bug Fixes
+
+* fix(codegen): print a Builder's contents instead of Builder{} (#3526)
+* fix(typechecker): enforce Builder mutability through struct fields (#3524)
+
+## experimental-20261119-build7 (2026-11-19)
+
+### Performance
+
+* perf(driver): compile large programs as several C files in parallel (#3520)
+* perf(selfhost): scan generated text once per piece instead of once per identifier (#3518)
+
+## experimental-20261119-build6 (2026-11-19)
+
+### Bug Fixes
+
+* fix(codegen): resolve a default-filled call's parameter types in the callee's module (#3515)
+* fix(selfhost): name a file-scope variable by its C name as a pointer receiver (#3514)
+* fix(typechecker): resolve a bare const array size against the file's own consts (#3513)
+* fix(codegen): bind a call's arguments before its parameters so a default-using call reads the caller's variable (#3512)
+* fix(selfhost): marshal a #json field of an alias type as its target (#3511)
+* fix(codegen): format a string-backed enum's variants() call in an interpolation as its strings (#3510)
+* fix(selfhost): reject a pointer-receiver call on an imported module variable (#3509)
+* fix(parser): accept a module-qualified const as a fixed array size (#3508)
+* fix(typechecker): dispatch a struct function called on a module-qualified variable (#3507)
+* fix(selfhost): fold an imported const array in an enum variant initializer (#3506)
+* fix(typechecker): fold a module-qualified const in an enum variant initializer (#3505)
+* fix(codegen): bind a struct function's parameters so its defaults can name an earlier parameter or self (#3504)
+* fix(typechecker): reject a string literal pattern in a when over a string-backed enum (#3503)
+* fix(typechecker): reject a multi-value call as a struct field default (#3502)
+* fix(typechecker): reject string and zero variant values in a flags enum (#3501)
+* fix(selfhost): define a parameter after its default is checked (#3500)
+* fix(codegen): bind an omitted defaulted parameter so a later default can name it (#3499)
+* fix(typechecker): check a struct field default after functions are registered (#3498)
+* fix(typechecker): type a struct field default that names a const once the const is known (#3497)
+* fix(selfhost): emit a non-string variant of a string enum under its own name instead of crashing (#3496)
+* fix(typechecker): reject bool, char, and other-enum enum variant initializers (#3495)
+* fix(typechecker): reject enum variant initializers that are not integer or string constants (#3494)
+* fix(typechecker): fold const references in enum variant initializers and reject unfoldable ones (#3493)
+
+## experimental-20261116-build5 (2026-11-16)
+
+### Bug Fixes
+
+* fix(selfhost): port the generic type parameter, distinct alias cast, and tagged enum checks from grayc
+* fix(codegen): resolve a distinct alias cast target to its underlying type
+* fix(typechecker): reject a tagged enum in array and map comparison helpers (#3483)
+* fix(typechecker): reject a tagged enum as a map key (#3481)
+* fix(typechecker): reset arena lifetimes before checking a generic instantiation (#3489)
+* fix(typechecker): accept a generic type parameter as the mem.init type argument (#3480)
+* fix(typechecker): keep a distinct alias as the cast target inside a generic function (#3471)
+* fix(typechecker): limit the struct function name conflict check to the struct's own module (#3477)
+* fix(codegen): copy a generic-typed arrays.append value into the outer arena (#3472)
+* fix(typechecker): print the written enum name in the sorted_keys key-type diagnostic (#3473)
+
+### Performance
+
+* perf(benchmarks): add a vm workload to the benchmark suite (#3487)
+
+## experimental-20261116-build4 (2026-11-16)
+
+### Bug Fixes
+
+* fix(typechecker): stop reporting a module name as an undefined variable on a qualified write (#3468)
+* fix(codegen): skip a blank identifier before the array declaration path (#3467)
+* fix(typechecker): resolve a module-qualified generic call's return type in its declaring module (#3460)
+* fix(typechecker): resolve a generic struct function without self called through an instance (#3466)
+* fix(typechecker): type each destructured slot of a generic struct function's tuple return (#3459)
+* fix(imports): check a module's name against the reserved prefixes, not its mangled symbols (#3458)
+* fix(selfhost): print the written module name in the E5008 and E3128 diagnostics (#3456)
+* fix(typechecker): type two literal wrap_* operands as the declared integer type (#3457)
+* fix(typechecker): reject an imported module's name used as a value (#3455)
+* fix(typechecker): report E4024 for a module member used as a value that does not exist (#3454)
+* fix(typechecker): name a module enum as written in E3047 (#3453)
+* fix(typechecker): name a module function as written in E5011 and E3040 (#3452)
+* fix(codegen): return a copy of a & parameter or a value held by one (#3450)
+* fix(typechecker): resolve named arguments in a module-qualified static struct function call (#3448)
+* fix(codegen): emit a generic [[T]] literal's inner array at the bound element type (#3447)
+* fix(typechecker): accept a calling-file struct in a generic T{} literal from an imported module (#3446)
+* fix(codegen): skip the map iteration guard when assigning a struct to a new map key (#3445)
+* fix(typechecker): accept a function reference passed to a typedef'd function-pointer parameter under gcc (#3444)
+
+### Security
+
+* security(sqlite): return an error when a query step fails mid-result (#3464)
+* security(stdlib): decode html_unescape numeric entities for NUL and surrogates to U+FFFD (#3462)
+* security(stdlib): reject an embedded NUL byte in an http request URL (#3465)
+* security(stdlib): unlink a symlink at a registered temp path instead of deleting its target at exit (#3463)
+* security(runtime): stop the fallback regex engine overflowing the stack on many quantified atoms (#3461)
+
+## experimental-20261115-build3 (2026-11-15)
+
+### Bug Fixes
+
+* fix(typechecker): reject nil in a non-first return slot or a named return variable (#3439)
+* fix(codegen): evaluate defer/ensure arguments and receiver at the statement (#3440)
+* fix(typechecker): type an empty map element of an array literal from its siblings (#3429)
+* fix(typechecker): type an empty element of an array literal from its siblings (#3428)
+* fix(typechecker): report a required parameter that named arguments omit (#3426)
+* fix(codegen): evaluate the key of a map value passed to a & parameter once (#3425)
+* fix(codegen): evaluate the subscript of an element passed to a & parameter once (#3424)
+* fix(typechecker): reject a function reference passed to a C parameter that is not a function pointer (#3423)
+* fix(typechecker): keep a pointer's deeper origin across branch assignments (#3422)
+
+## experimental-20261112-build2 (2026-11-12)
+
+### Bug Fixes
+
+* fix(ci): keep the release notes step from exiting when a commit type has no entries
+* fix(selfhost): hoist the operands of checked arithmetic only when one of them calls
+* fix(codegen): evaluate the left operand of checked addition, subtraction and multiplication first
+* fix(codegen): exit with no arguments exits with status 0
+* fix(typechecker): resolve a module-qualified enum alias to its enum for variant access
+* fix(selfhost): report E3154 when a local struct's address reaches an extern call through a struct function (#3421)
+* fix(typechecker): report E2043 for every when branch that shares a value with an earlier branch (#3427)
+* fix(typechecker): reject an extern call result as an if, or or as_long_as condition (#3420)
+* fix(codegen): rename variables, parameters and fields named after GNU and Clang C extension keywords (#3419)
+* fix(codegen): evaluate the left operand of division, modulo and shifts first (#3418)
+* fix(codegen): guard a map reached through a field, pointer, index or call during for_each (#3417)
+* fix(selfhost): enforce the 256-bit limit on literal-only expressions that take their default type (#3416)
+* fix(selfhost): report E3040 for a multi-value call passed to a stdlib module function (#3415)
+* fix(selfhost): print the written name of an imported type in the E3100 diagnostic (#3414)
+* fix(typechecker): print the written name of a type from an imported module in diagnostics (#3413)
+* fix(typechecker): reject a type from an imported module used as a value (#3412)
+* fix(selfhost): report E3001 when a void call is assigned to a variable (#3411)
+* fix(selfhost): report E3040 for a multi-value call passed to len, copy, exit, char, sleep_ms, type_of or fields (#3410)
+* fix(codegen): rename a when payload binding named after a C reserved word (#3409)
+* fix(typechecker): reject a reserved type name as a loop variable (#3408)
+* fix(codegen): rename a for_each index variable named after a C reserved word (#3407)
+* fix(selfhost): build file-scope variables named defined or NULL (#3406)
+* fix(codegen): deep-copy a tagged enum's cross-module struct payload on return (#3405)
+* fix(codegen): stop matching a func-typed parameter call to a module function (#3404)
+* fix(selfhost): stop reporting W2014 for a required import in a directory-module file (#3403)
+* fix(codegen): stop matching a bare builtin call to a function ending in its name
+* fix(selfhost): report a compiler panic as an internal compiler error (#3402)
+* fix(typechecker): check argument counts of assert, exit, panic, sleep_s, sleep_ms, sleep_ns, input, copy, raw and ref
+* fix(selfhost): check argument counts of println, print, eprintln, eprint, addr and exit (#3401)
+* fix(codegen): deep-copy strings in a returned struct's array of imported structs (#3395)
+* fix(codegen): resolve file-scope embed() in an imported module against its own file (#3394)
+* fix(typechecker): report E2038 for a reserved type name used as an implicit declaration (#3393)
+* fix(codegen): rename variables and struct fields named defined, __func__, _Bool and other C-reserved names (#3392)
+
+### Security
+
+* security(selfhost): reject returning an array element that holds addr(local) (#3430)
+* security(stdlib): allocate sqlite.Database on the heap so a returned handle outlives its function (#3431)
+* security(typechecker): reject returning an array element that holds addr(local) (#3430)
+
+### Refactors
+
+* refactor(selfhost): spell out abbreviated variable names
+* refactor(selfhost): replace enumerated no-op NodeKind lists with default
+
+### Other
+
+* test(lexer): add E1026 placeholder test
+* test(typechecker): relabel assert() fail tests as E5026
+* test(typechecker): cover #test and assert() diagnostics
+
+## experimental-20261109-build1 (2026-11-09)
+
+### Bug Fixes
+
+* fix(cli): update to the newest release, including experimental builds
+* fix(selfhost): read extern C signatures under gcc and TinyCC
+* fix(regex): match non-ASCII bracket ranges by codepoint on every platform
+* fix(ci): extract ./gray from the released archive
+* fix(typechecker): accept an empty map literal as an http header map (#3368)
+* fix(typechecker): check http header maps, csv.filter_rows predicate and arrays.map return type (#3368)
+* fix(codegen): copy arrays.append elements into the heap arena for module-level arrays (#3379)
+* fix(time): make %s and %z in format and parse UTC (#3371)
+* fix(man): escape backslashes in generated man entries (#3376)
+* fix(codegen): stage pointer and function elements in arrays.prepend (#3377)
+
+### Other
+
+* ci: release as experimental-YYYYMMDD-build#
+* ci: build and test with the self-hosted compiler
+
+## Experimental Builds
+
+Grayscale releases are now date-named experimental builds, published as
+experimental-YYYYMMDD-build#. Numbered releases end at 0.14.1.
+
+The compiler shipped inside gray is now the self-hosted compiler, written in
+Grayscale.
+
+- The self-hosted compiler (selfhost/) is the compiler embedded in gray
+- grayc, the compiler written in C, remains the reference compiler: it builds
+  the self-hosted compiler and continues to be improved
+- Behavior lands in grayc first and is then ported to the self-hosted compiler
+- A native backend is being built in Grayscale; as it lands, grayc's role
+  shrinks until grayc is retired
+
+See tag grayscale-v0.14.1 for the last numbered release.
+
+---
+
 ## [0.14.1](https://github.com/grayscale-lang/grayscale/compare/grayscale-v0.14.0...grayscale-v0.14.1) (2026-11-02)
 
 
