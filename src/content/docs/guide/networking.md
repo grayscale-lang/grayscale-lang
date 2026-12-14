@@ -67,6 +67,8 @@ do main() {
 
 `net.close` closes every copy of the handle. A later `net.send` on one of them returns an `Error` with code `Closed`.
 
+A `Socket` has read-only `remote_host`, `remote_port` and `is_open` members. A `Listener` has `host`, `port` and `is_open`; after listening on port `0`, `port` is the one the system chose.
+
 ## Looking up a host
 
 ```gray

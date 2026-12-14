@@ -15,13 +15,13 @@ The compiler and the `gray` CLI are written in Grayscale (`selfhost/`, `cli/`). 
 
 ## C compiler support
 
-Grayscale compiles to C, then hands the C to your compiler. The generated code uses GNU C (statement expressions, `__auto_type`, `__typeof__`, `__builtin_*_overflow`), so MSVC is not supported and is not planned.
+Grayscale compiles to C, then hands the C to your compiler. The generated code uses GNU C (statement expressions, `__auto_type`, `__typeof__`, `__builtin_*_overflow`).
 
-| Compiler | Minimum version | macOS | Linux | Windows |
-|---|---|---|---|---|
-| [**Clang**](https://releases.llvm.org/download.html) | 14+ | Supported | Supported | Not supported |
-| [**GCC**](https://gcc.gnu.org/releases.html) | 11+ | Supported ([Homebrew GCC](https://formulae.brew.sh/formula/gcc)) | Supported | Supported ([MinGW-w64](https://www.mingw-w64.org/downloads/), until TinyCC replaces it) |
-| [**TinyCC**](https://download.savannah.gnu.org/releases/tinycc/) | 0.9.27+ | Supported | Supported | Planned |
+| Compiler | Minimum version | macOS | Linux |
+|---|---|---|---|
+| [**Clang**](https://releases.llvm.org/download.html) | 14+ | Supported | Supported |
+| [**GCC**](https://gcc.gnu.org/releases.html) | 11+ | Supported ([Homebrew GCC](https://formulae.brew.sh/formula/gcc)) | Supported |
+| [**TinyCC**](https://download.savannah.gnu.org/releases/tinycc/) | 0.9.27+ | Supported | Supported |
 
 On macOS, `cc` and `gcc` are both Apple Clang unless GCC is installed separately. TinyCC compiles much faster, which suits the edit-run loop; it builds the runtime from source on every compile instead of linking `libgrayrt.a`. TinyCC does not support the sanitizers.
 
@@ -31,8 +31,7 @@ On macOS, `cc` and `gcc` are both Apple Clang unless GCC is installed separately
 
 1. `--cc <compiler>` on `gray <file>` or `gray build`, for one invocation. This takes precedence over everything else.
 2. The `GRAY_CC` environment variable, then `CC`. Each is probed and skipped if it does not run; multi-word values are ignored, so use `--cc` for those.
-3. `cc`, `gcc`, then `clang` on `PATH` (`gcc`, `clang`, then `cc` on Windows).
-4. Windows only: the well-known install locations for MSYS2, MinGW-w64, Chocolatey and LLVM.
+3. `cc`, `gcc`, then `clang` on `PATH`.
 
 `GRAY_CC` and `CC` are different settings. `GRAY_CC` is the compiler `gray` uses for `.gray` programs. `CC` is the compiler `make` uses to build `grayc` and the runtime, and `gray` falls back to it only when `GRAY_CC` is unset.
 
@@ -87,30 +86,6 @@ Most targets take the compiler first: `make selfhost <target>` uses the compiler
 
 The older C compiler in `grayc/` has its own suites, available only as `make grayc <target>`: `test-unit`, `test-e2e`, `test-ubsan`, `test-asan` and `leaks`. `make grayc build` builds that compiler instead of the self-hosted one.
 
-### Windows
-
-Install [MinGW-w64](https://www.mingw-w64.org/downloads/) (the command below installs the [WinLibs](https://winlibs.com/) build), then use `make`. `make` needs a POSIX shell, which [MSYS2](https://www.msys2.org/) and [Git for Windows](https://git-scm.com/download/win) (Git Bash) both provide.
-
-```powershell
-winget install BrechtSanders.WinLibs.POSIX.UCRT.Base   # or: choco install mingw
-git clone https://github.com/grayscale-lang/grayscale.git
-cd grayscale
-make grayc build
-```
-
-There is no Windows release yet, so there is no `gray` to build the compiler with, and Windows builds the C compiler in `grayc/` instead:
-
-```bash
-make grayc build             # grayc.exe + gray.exe
-make grayc install           # install to %USERPROFILE%\.gray\bin (prints PATH instructions)
-make grayc test-unit         # C unit suites
-make grayc test-e2e          # end-to-end codegen tests
-make grayc test-integration  # integration tests
-make clean
-```
-
-The compiler finds MinGW in its default install locations, so it does not need to be on `PATH`. The sanitizer and leak-check targets have no MinGW equivalent and say so instead of failing obscurely. `test_panics` is the one suite that does not run on Windows: it forks a child process per case, and Windows has no `fork`.
-
 ## How the compiler works
 
 ```
@@ -158,7 +133,7 @@ The language specification, `STANDARD.md` in the repository, is the canonical re
 
 ### Portable compiler code
 
-`grayc/src/util/platform.h` is the single place OS differences are handled. Use its helpers (`gray_path_join()`, `gray_realpath()`, `gray_spawn_path()` and the rest) instead of POSIX headers. The compiler invokes the C compiler through an argv array, never a shell string, so do not reintroduce `system()`. Keep `<windows.h>` inside `platform.c`: it defines `ERROR`, `min` and `max` as macros, which collide with the compiler's own names.
+`grayc/src/util/platform.h` is the single place OS differences are handled. Use its helpers (`gray_path_join()`, `gray_realpath()`, `gray_spawn_path()` and the rest) instead of POSIX headers. The compiler invokes the C compiler through an argv array, never a shell string, so do not reintroduce `system()`.
 
 ## Testing
 
@@ -196,7 +171,7 @@ Run `make clean` when you switch compilers; object files built by one do not lin
 
 ### CI
 
-Every push to `main` builds the self-hosted compiler on Ubuntu and macOS, checks the diagnostic error codes, runs `gray verify`, checks `gray fmt`, runs the integration suite and checks for stray binaries. Separate jobs run the integration suite with TinyCC and with Clang on Linux, and the C compiler's unit, e2e, integration and sanitizer suites (UBSan on Ubuntu and macOS, ASan on Ubuntu). The Windows job is disabled. With no POSIX shell, use `.\scripts\test.ps1`.
+Every pull request to `main` builds the self-hosted compiler on Ubuntu and macOS, checks the diagnostic error codes, runs `gray verify`, checks `gray fmt`, runs the integration suite and checks for stray binaries. Separate jobs run the integration suite with TinyCC and with Clang on Linux, and the C compiler's unit, e2e, integration and sanitizer suites (UBSan on Ubuntu and macOS, ASan on Ubuntu).
 
 ## Making a change
 
@@ -217,8 +192,9 @@ All of these are required before the change is ready:
 2. Teach the type checker its signature: return type, argument count and types, and fallibility.
 3. Emit the C call in the code generator.
 4. Add it to the module's table in `STANDARD.md`.
-5. Run `./grayc/grayc scripts/generate_man_data.gray && ./generate_man_data` and commit the regenerated `cli/man_data.gray`.
-6. Confirm `make selfhost build` compiles with zero warnings.
+5. Run `./gray selfhost/tools/gen_stdlib_sigs.gray` to regenerate `selfhost/typechecker/stdlib_sigs.gray`, and commit it.
+6. Run `./grayc/grayc scripts/generate_man_data.gray -o generate_man_data.bin && ./generate_man_data.bin && rm generate_man_data.bin` and commit the regenerated `cli/man_data.gray`.
+7. Confirm `make selfhost build` compiles with zero warnings.
 
 Find an existing function in the same module, grep for every place its name appears, and mirror it.
 
@@ -235,7 +211,7 @@ Every error, warning and runtime panic is defined in `grayc/src/util/error_codes
 
 ### Updating a vendored dependency
 
-Third-party C under `grayc/src/vendor/` (currently SQLite) is pinned in `grayc/src/vendor/MANIFEST.toml` with its version, upstream URL, hashes, license and local modifications. To bump one, replace the files with the upstream release, update the manifest entry, run `./grayc/grayc scripts/check_vendor.gray && ./check_vendor` until every file reports `ok`, triage the advisories, and commit with `chore(vendor): bump sqlite to <version>`.
+Third-party C under `grayc/src/vendor/` (currently SQLite) is pinned in `grayc/src/vendor/MANIFEST.toml` with its version, upstream URL, hashes, license and local modifications. To bump one, replace the files with the upstream release, update the manifest entry, run `./grayc/grayc scripts/check_vendor.gray -o check_vendor.bin && ./check_vendor.bin && rm check_vendor.bin` until every file reports `ok`, triage the advisories, and commit with `chore(vendor): bump sqlite to <version>`.
 
 ## Code style
 

@@ -16,6 +16,20 @@ do main() {
 }
 ```
 
+`${x}` takes any value `println` takes and produces the same text, including structs, pointers and `Error`. Function references, tagged enum values and ranges cannot be printed or interpolated.
+
+```gray
+const Point struct {
+    x i64
+    y i64
+}
+
+do main() {
+    mut origin = Point{x: 1, y: 2}
+    println("at ${origin}")
+}
+```
+
 ## The strings module
 
 ```gray

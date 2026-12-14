@@ -48,6 +48,8 @@ do main() {
 
 ## UUIDs
 
+A `UUID` holds its hyphenated form in the read-only `value` member, which is the same string `uuid.to_string` returns.
+
 ```gray
 import @uuid
 
@@ -55,5 +57,6 @@ do main() {
     mut id UUID = uuid.generate()
     mut text string = uuid.to_string(id)
     println(uuid.is_valid(text))
+    println(id.value == text)
 }
 ```

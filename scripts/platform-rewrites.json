@@ -1,0 +1,31 @@
+{
+ "cli/commands.md": [
+  ["Not available on Windows, which has no runtime yet.", ""],
+  [", with `.exe` appended for Windows targets, e.g.", ", e.g."],
+  ["gray cross build main.gray --target windows-amd64 -o myapp.exe\n", ""],
+  ["for `bash`, `zsh`, `fish`, or `powershell`.", "for `bash`, `zsh`, or `fish`."],
+  [" (PowerShell on Windows)", ""],
+  ["| powershell | `~/.gray/completions/gray.ps1` |\n", ""],
+  ["| powershell | add `gray completion powershell \\| Out-String \\| Invoke-Expression` to your profile |\n", ""]
+ ],
+ "stdlib/path.md": [
+  ["Leading separator, UNC prefix, or drive letter followed by a separator", "Leading separator"],
+  ["when the roots (drive or UNC) differ", "when the roots differ"],
+  ["separators on every platform, and recognizes Windows drive letters (`C:`) and UNC prefixes\n(`\\\\server\\share`). Results use the platform's separator (`\\` on Windows, `/` elsewhere),\nexcept `to_forward_slashes`.", "separators. Results use `/`."]
+ ],
+ "stdlib/atomic.md": [
+  [", so they work on every supported ABI, including Windows x64.", ", so they work on every supported ABI."]
+ ],
+ "stdlib/encoding.md": [
+  ["for the platform shell (POSIX or cmd.exe)", "for the POSIX shell"]
+ ],
+ "stdlib/os.md": [
+  ["(`$HOME` on Unix, `%USERPROFILE%` on Windows)", "(`$HOME`)"],
+  [" On Windows the `PATHEXT` extensions are tried and `PATH` is split on `;`", ""],
+  ["on any other platform (Windows) each returns", "on any other platform each returns"],
+  ["; always `0` on Windows |", " |"]
+ ],
+ "stdlib/io.md": [
+  ["permission bits, also on Windows |", "permission bits |"]
+ ]
+}

@@ -1,0 +1,13 @@
+import @server
+
+do show(req HttpRequest) -> HttpResponse {
+    println("${req.method} ${req.path}")  // GET /items/7
+    println(req.params["id"])             // 7
+    return server.text(200, "ok")
+}
+
+do main() {
+    mut router = server.add_router()
+    server.add_route(router, "GET", "/items/:id", ()show)
+    server.listen(router, 8080)
+}

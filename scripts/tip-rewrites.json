@@ -170,7 +170,7 @@
   ],
   [
    "Set permission bits; on Windows only the read-only bit (fallible; see below)",
-   "Set permission bits; on Windows only the read-only bit (fallible; see [Fallible Functions](#fallible-functions))"
+   "Set permission bits (fallible; see [Fallible Functions](#fallible-functions))"
   ],
   [
    "Get file metadata without following a final symlink (fallible; see below)",

@@ -39,6 +39,8 @@ do main() {
 
 A `new()` value lives until the program exits, so a pointer to it can be returned from a function or stored anywhere.
 
+Fields go on separate lines, or are separated by `;` on one line: `const Point struct { x i64; y i64 }`.
+
 ## Default field values
 
 A field can declare a default with `= expr`. A struct literal or `new()` that omits the field uses it.

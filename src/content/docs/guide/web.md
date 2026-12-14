@@ -48,6 +48,8 @@ do main() {
 }
 ```
 
+A handler reads `req.method` and `req.path` the same way. A `Router` has read-only `route_count`, `middleware_count` and `cors_origin` members.
+
 A request runs the first route that matches its method and path. `HEAD` falls back to the `GET` route and sends no body. Any other method on a known path gets `405 Method Not Allowed`, and an unknown path gets `404 Not Found`.
 
 A panic in a handler or middleware, including a failed `assert`, ends only that request: the client receives `500 Internal Server Error` and the server keeps serving.

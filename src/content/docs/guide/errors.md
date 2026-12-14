@@ -26,6 +26,16 @@ do main() {
 
 You must destructure the result. Assigning a fallible call to a single variable is a compile error. To discard the error on purpose, bind it to `_`.
 
+An `Error` can be printed and interpolated as a whole, which shows both fields. A `nil` `Error` prints as `nil`. Use `err.msg` when you want the message alone. Both fields can be assigned, and copies of an `Error` refer to the same error.
+
+```gray
+do main() {
+    mut err = error(.NotFound, "no such file")
+    println(err)
+    println(err.msg)
+}
+```
+
 ## Which error was it
 
 `err.code` is an `ErrorCode`. Compare it directly or use `when`, which needs a `default` branch here.

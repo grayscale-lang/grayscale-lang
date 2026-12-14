@@ -111,8 +111,12 @@ function dropSignedColumn(content) {
 // string must occur exactly once so a changed source fails loudly.
 const TIP_REWRITES = JSON.parse(readFileSync(join(__dirname, 'tip-rewrites.json'), 'utf8'));
 
+// The site covers macOS and Linux only. Text about other platforms is rewritten
+// or removed the same way, via scripts/platform-rewrites.json.
+const PLATFORM_REWRITES = JSON.parse(readFileSync(join(__dirname, 'platform-rewrites.json'), 'utf8'));
+
 function applyTipRewrites(relPath, content) {
-  for (const [find, replacement] of TIP_REWRITES[relPath] ?? []) {
+  for (const [find, replacement] of [...(TIP_REWRITES[relPath] ?? []), ...(PLATFORM_REWRITES[relPath] ?? [])]) {
     const occurrences = content.split(find).length - 1;
     if (occurrences !== 1) {
       throw new Error(`${relPath}: expected exactly one match for tip rewrite, found ${occurrences}: ${find.slice(0, 60)}`);
@@ -262,8 +266,9 @@ function parseStandard(raw) {
         body = body.replace(/^### 1\.2 Overview\n+/m, '');
       }
 
-      // Drop the spec's closing footer line
-      body = body.replace(/\n*---\s*\*This document is the authoritative[^\n]*\*\s*$/, '');
+      // Drop the spec's closing footer, including its pointer to ERRORS.md (the
+      // site has its own errors page)
+      body = body.replace(/\n*---\s*(?:For every error[^\n]*\s*)?\*This document is the authoritative[^\n]*\*\s*$/, '');
 
       // Drop the spec's trailing section separator
       body = body.replace(/\n*---\s*$/, '');

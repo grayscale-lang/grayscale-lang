@@ -136,10 +136,11 @@ Supported targets are `linux-amd64`, `linux-arm64`, `windows-amd64`, `mac-arm64`
 ```bash
 gray version            # installed version and whether an update exists
 gray update             # upgrade to the latest release
-gray update --pre       # latest pre-release instead
-gray install v0.11.5    # install an exact version
-gray verify             # compile and run a built-in self-test (not available on Windows)
+gray install build8     # install an experimental build by number
+gray verify             # compile and run a built-in self-test
 gray report             # system details to paste into a bug report
 ```
+
+`gray` checks for a newer release at most once a day and prints a notice when there is one. Stay on the latest release, as only it receives security fixes.
 
 If you are on 0.14.1 or earlier, `gray update` cannot see experimental builds. Download one from the Releases page and replace your `gray` binary once. After that, `gray update` installs every newer release.

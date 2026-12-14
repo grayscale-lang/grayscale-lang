@@ -168,6 +168,8 @@ do main() {
 
 An `unsafe` block is an ordinary scope, and `unsafe do` marks a whole function body. With `private`, the order is `private unsafe do`. A function that opens its own `unsafe` block does not force its callers to.
 
+An `Arena` has read-only `size`, `used` and `is_destroyed` members.
+
 ## Arena limit
 
 Managed arenas are capped at 1 GB each. Change the cap when building.

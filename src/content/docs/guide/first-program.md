@@ -15,6 +15,8 @@ do main() {
 }
 ```
 
+Each statement goes on its own line. To put two on one line, separate them with `;`.
+
 ## Running and building
 
 ```

@@ -4,19 +4,19 @@
       "file": "language__error-handling__1.gray",
       "original": "error(.NotFound, \"no such file\")        // code and message"
     },
-    "2": {
+    "3": {
       "file": "language__error-handling__2.gray",
       "original": "do read_file(path string) -> (string, Error) {"
     },
-    "3": {
+    "4": {
       "file": "language__error-handling__3.gray",
       "original": "mut content, err = read_file(\"data.txt\")"
     },
-    "4": {
+    "5": {
       "file": "language__error-handling__4.gray",
       "original": "if err.code == .NotFound {"
     },
-    "5": {
+    "6": {
       "file": "language__error-handling__5.gray",
       "original": "#error_code"
     }
@@ -833,6 +833,12 @@
     "1": {
       "file": "stdlib__path__1.gray",
       "original": "import @path"
+    }
+  },
+  "stdlib/server.md": {
+    "3": {
+      "file": "stdlib__server__3.gray",
+      "original": "import @server"
     }
   },
   "stdlib/sqlite.md": {
