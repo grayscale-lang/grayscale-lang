@@ -7,6 +7,7 @@ export default defineConfig({
   base: '/grayscale-lang',
   integrations: [
     starlight({
+      disable404Route: true,
       title: 'Grayscale',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/grayscale-lang/grayscale' },

@@ -1,0 +1,73 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: '404 — Page not found',
+    template: 'splash',
+    pagefind: false,
+    head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+    hero: {
+      title: '<code class="missing-code">error(.NotFound, "Page not found")</code>',
+      image: {
+        html: `<div class="missing-mark"><img src="${base}/logo.png" alt="Grayscale" width="160" height="160">404</div>`,
+      },
+      tagline: 'Try searching the docs or start again from the overview.',
+      actions: [
+        { text: 'Browse the docs', link: `${base}/overview/` },
+        { text: 'Back to home', link: `${base}/`, variant: 'secondary' },
+      ],
+    },
+  }}
+  headings={[]}
+/>
+
+<style is:global>
+  .hero:has(.missing-mark) {
+    grid-template-columns: 100%;
+    justify-items: center;
+    padding-block: clamp(1rem, 5vh, 4rem);
+  }
+
+  .hero:has(.missing-mark) .hero-html {
+    order: 0;
+  }
+
+  .hero:has(.missing-mark) .stack,
+  .hero:has(.missing-mark) .copy {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero:has(.missing-mark) .actions {
+    justify-content: center;
+  }
+
+  .missing-mark {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: var(--sl-color-white);
+    font: 700 clamp(4rem, 13vw, 8.5rem)/1 var(--sl-font-system);
+  }
+
+  .missing-mark img {
+    width: clamp(6rem, 18vw, 10rem);
+    height: auto;
+  }
+
+  .hero h1:has(.missing-code) {
+    font-size: 1rem;
+  }
+
+  .missing-code {
+    color: var(--sl-color-white);
+    font: 500 clamp(0.8rem, 2vw, 1rem)/1.6 var(--sl-font-mono);
+  }
+</style>
