@@ -57,7 +57,10 @@ export default defineConfig({
         },
         {
           label: 'Language Reference',
-          items: [{ autogenerate: { directory: 'language' } }],
+          items: [
+            { autogenerate: { directory: 'language' } },
+            { label: 'Error Codes', link: '/language/error-handling/#errorcode' },
+          ],
         },
         {
           label: 'Standard Library',

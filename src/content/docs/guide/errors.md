@@ -24,6 +24,8 @@ do main() {
 }
 ```
 
+The first argument to `error()` identifies what went wrong. Choose a [builtin error code](/grayscale-lang/language/error-handling/#builtin-error-codes) or [define your own with `#error_code`](#your-own-error-codes).
+
 You must destructure the result. Assigning a fallible call to a single variable is a compile error. To discard the error on purpose, bind it to `_`.
 
 An `Error` can be printed and interpolated as a whole, which shows both fields. A `nil` `Error` prints as `nil`. Use `err.msg` when you want the message alone. Both fields can be assigned, and copies of an `Error` refer to the same error.
